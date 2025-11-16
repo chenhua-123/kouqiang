@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/doctors/doctors",
+    "pages/doctor-detail/doctor-detail",
+    "pages/appointment/appointment",
+    "pages/appointment-success/appointment-success",
+    "pages/my-appointments/my-appointments",
+    "pages/appointment-detail/appointment-detail",
+    "pages/my/my",
+    "pages/login/login"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "口腔医院",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/doctors/doctors",
+        "text": "医生",
+        "iconPath": "images/tab/doctor.png",
+        "selectedIconPath": "images/tab/doctor-active.png"
+      },
+      {
+        "pagePath": "pages/my-appointments/my-appointments",
+        "text": "预约",
+        "iconPath": "images/tab/appointment.png",
+        "selectedIconPath": "images/tab/appointment-active.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "images/tab/my.png",
+        "selectedIconPath": "images/tab/my-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于显示附近的诊所"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "sitemapLocation": "sitemap.json"
+}

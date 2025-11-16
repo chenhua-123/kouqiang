@@ -1,0 +1,79 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- Banner轮播图 -->
+  <swiper class="banner-swiper" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" duration="{{500}}">
+    <swiper-item wx:for="{{banners}}" wx:key="index">
+      <image src="{{item.image}}" mode="aspectFill" class="banner-image"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 功能导航 -->
+  <view class="nav-section">
+    <view class="nav-item" bindtap="goToDoctors">
+      <image src="/images/icon-doctor.png" class="nav-icon"></image>
+      <text class="nav-text">医生团队</text>
+    </view>
+    <view class="nav-item" bindtap="goToAppointment">
+      <image src="/images/icon-appointment.png" class="nav-icon"></image>
+      <text class="nav-text">在线预约</text>
+    </view>
+    <view class="nav-item" bindtap="goToQueue">
+      <image src="/images/icon-queue.png" class="nav-icon"></image>
+      <text class="nav-text">排队查询</text>
+    </view>
+    <view class="nav-item" bindtap="goToServices">
+      <image src="/images/icon-service.png" class="nav-icon"></image>
+      <text class="nav-text">诊疗项目</text>
+    </view>
+  </view>
+
+  <!-- 医院信息 -->
+  <view class="clinic-info">
+    <view class="section-title">医院信息</view>
+    <view class="info-card">
+      <view class="info-item">
+        <text class="info-label">医院名称：</text>
+        <text class="info-value">{{clinicInfo.name}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">联系电话：</text>
+        <text class="info-value" bindtap="callPhone">{{clinicInfo.phone}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">医院地址：</text>
+        <text class="info-value" bindtap="viewLocation">{{clinicInfo.address}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">营业时间：</text>
+        <text class="info-value">{{clinicInfo.businessHours}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐医生 -->
+  <view class="recommended-doctors">
+    <view class="section-title">
+      <text>推荐医生</text>
+      <text class="more-link" bindtap="goToDoctors">查看全部 ></text>
+    </view>
+    <scroll-view scroll-x="{{true}}" class="doctor-scroll">
+      <view class="doctor-card" wx:for="{{doctors}}" wx:key="id" bindtap="goToDoctorDetail" data-id="{{item.id}}">
+        <image src="{{item.avatar_url || '/images/default-avatar.png'}}" class="doctor-avatar"></image>
+        <view class="doctor-name">{{item.real_name}}</view>
+        <view class="doctor-title">{{item.title}}</view>
+        <view class="doctor-specialties">{{item.specialties}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 通知公告 -->
+  <view class="notice-section">
+    <view class="section-title">通知公告</view>
+    <view class="notice-list">
+      <view class="notice-item" wx:for="{{notices}}" wx:key="id">
+        <text class="notice-icon">📢</text>
+        <text class="notice-content">{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+</view>
